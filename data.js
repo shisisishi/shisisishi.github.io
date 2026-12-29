@@ -168,19 +168,37 @@ export const S01_PROJECTS = [
     ],
   },
   {
-    id: 'headcampilot-bci',
-    cat: 'cv',
-    title: { zh: 'HeadCamPilot 第一视角手势控屏 & 2027 BCI × SO-101 机械臂', en: 'HeadCamPilot Egocentric Gesture Control & 2027 BCI × SO-101 Arm' },
-    role: { zh: '｜实时 CV / HCI 与脑机具身原型架构', en: '| Real-Time CV/HCI & BCI Embodied Prototype Architect' },
-    date: '2026.12 – 2027.01',
+    id: 'dachuang',
+    cat: 'hw',
+    title: { zh: '大学生创新创业训练计划（大创赛）｜光弹性颗粒滚筒装置 & 仿生机器鱼原型', en: 'Undergraduate Innovation Program (大创赛) — Photoelastic Rolling Drum & Bionic Fish Prototype' },
+    role: { zh: '｜北交大大创基地入驻 · 实验室样机与交互原型主研', en: '| BJTU Innovation Base Member · Lab Prototype & Interactive 3D Lead' },
+    date: { zh: '2026.10 – 至今 · 北交大大创基地入驻 & 实验室安全准入', en: '2026.10 – Present · BJTU Innovation Base & Lab Safety Certified' },
     bullets: {
       zh: [
-        '<span class="pill pill-cobalt">HeadCamPilot</span>将 iOS/AirPlay/RTSP 头戴相机桥接为 Windows 虚拟摄像头，融合头部光流稳像、One Euro 滤波与预捏合防滑锁；严格留出基准将 Fitts 命中率从 1.3% 提至 <b>91.3%–96.0%</b>（误触 <b>0.00/分</b>），真实 720p MediaPipe 回放达 <b>46.06 FPS</b>。',
-        '<span class="pill pill-crimson">BCI × SO-101</span>面向 2027 脑机接口黑客松构建 16 通道干电极 EEG + 雷鸟 AR 注视 + SO-101 六轴机械臂与 <code>NeuroArm Hub</code> 控制板原型，Python 生物电 DSP 平均延迟 <b>3.41 ms</b>（50 Hz 陷波 <b>53.9 dB</b>），自动化 ERC 与故障注入单测全过。',
+        '<span class="pill pill-crimson">光弹性滚筒装置</span>面向物理实验室课题交付 <b>24 零件 3D 打印数字样机</b>（Bambu X2D PETG + TPU 95A 分盘切片），完成 <b>42 步进电机</b>结构改版与 <b>Arduino Nano + TB6600</b> 可调加减速及急停控制固件交付。',
+        '<span class="pill pill-cobalt">仿生机器鱼立项</span>完成北交大大创基地入驻培训，围绕「仿生机器鱼」课题独立构建单文件离线 <b>WebGL / Three.js 双模型交互原型</b>（机械仿生鱼 + 写实虹鳟，含 Blender / GLB 资产）及立项展示方案。',
       ],
       en: [
-        '<span class="pill pill-cobalt">HeadCamPilot</span>Bridges iOS/AirPlay/RTSP head-cams to a Windows virtual webcam with optical-flow ego-cancellation and Pre-Pinch Lock — lifting held-out Fitts Hit% from 1.3% → <b>91.3%–96.0%</b> (<b>0.00/min</b> Midas) at <b>46.06 FPS</b> MediaPipe E2E.',
-        '<span class="pill pill-crimson">BCI × SO-101</span>16-ch dry EEG + RayNeo AR gaze + 6-DoF SO-101 arm & custom <code>NeuroArm Hub</code> PCB: <b>3.41 ms</b> Python bio-DSP (<b>53.9 dB</b> 50 Hz notch) with full automated ERC & fault-injection test suites.',
+        '<span class="pill pill-crimson">Photoelastic Drum</span>Delivered a <b>24-part 3D-printed digital prototype</b> (Bambu X2D PETG + TPU 95A multi-plate slicing) for a university physics lab, completing the <b>NEMA-17 (42 stepper)</b> structural redesign and <b>Arduino Nano + TB6600</b> adjustable accel/decel & E-stop firmware.',
+        '<span class="pill pill-cobalt">Bionic Robotic Fish</span>Completed BJTU Innovation Base onboarding and built a standalone offline <b>WebGL / Three.js dual-model interactive prototype</b> (mechanical bionic fish + realistic trout with Blender/GLB assets) and project proposal deck.',
+      ],
+    },
+    links: [],
+  },
+  {
+    id: 'headcampilot',
+    cat: 'cv',
+    title: { zh: 'HeadCamPilot · iOS 头戴相机虚拟摄像头与第一视角手势控屏', en: 'HeadCamPilot — Egocentric Head-Cam Virtual Webcam & Gesture Control' },
+    role: { zh: '｜实时 CV / HCI 与生物力学仿真架构', en: '| Real-Time CV/HCI & Biomechanical Simulation Architect' },
+    date: '2026.12',
+    bullets: {
+      zh: [
+        '<span class="pill pill-cobalt">第一视角 CV</span>将 iOS Safari <code>wss://</code>、AirPlay 自动裁黑边与 RTSP 头戴相机桥接为 Windows 虚拟摄像头，融合头部光流稳像、One Euro 自适应滤波与预捏合防滑锁。',
+        '<span class="pill pill-navy">实测基准</span>在严格隔离留出集的生物力学仿真中将 Fitts 命中率从 1.3% 提至 <b>91.3%–96.0%</b>（误触 <b>0.00/分</b>、头部抖动抑制 <b>88.9%</b>），真实 720p MediaPipe 回放达 <b>46.06 FPS</b>。',
+      ],
+      en: [
+        '<span class="pill pill-cobalt">Egocentric CV</span>Bridges iOS Safari <code>wss://</code>, auto-cropped AirPlay, or RTSP head-cams to a Windows DirectShow virtual webcam with optical-flow ego-cancellation, One Euro filtering, and Pre-Pinch Lock.',
+        '<span class="pill pill-navy">Benchmarked</span>Lifted held-out Fitts Hit% from 1.3% → <b>91.3%–96.0%</b> (<b>0.00/min</b> Midas, <b>88.9%</b> ego rejection) at <b>46.06 FPS</b> real-pixel 720p MediaPipe E2E.',
       ],
     },
     links: [],
