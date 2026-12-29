@@ -13,8 +13,10 @@ export const UI_COPY = {
     hero_badge: '硬科技 × 边缘 AI × 多智能体全栈',
     hero_headline: '具身智能与 AI 穿戴硬件原型 × 本机优先多智能体 / MCP 基础设施 × 全平台科技自媒体增长',
     hero_edu: '北京交通大学 · 自动化与智能学院 · 自动化类（智能系统与智能制造）2026 级实验班本科在读 ｜ 北京',
-    lbl_bili: 'B站',
-    lbl_xhs: '小红书',
+    lbl_brand: '全平台自媒体',
+    lbl_xhs_id: '小红书号',
+    lbl_dy_id: '抖音号',
+    lbl_ks_id: '快手号',
     s01_title: '核心硬核工程与端到端实物原型',
     s02_title: '精选开源矩阵与本机 AI 基础设施',
     s02_intro: 'GitHub 精选公开 8 个核心仓库（6 个置顶项目 + 主页与简历站，累计 70★ / 23 Forks · 100% MIT），同步沉淀本机低延迟操控与并行遥测底座。',
@@ -41,8 +43,10 @@ export const UI_COPY = {
     hero_badge: 'Hardware × Edge AI × Multi-Agent Full-Stack',
     hero_headline: 'Embodied Robotics & AI Wearables × Local-First MCP / Multi-Agent Infra × Tech Creator Growth',
     hero_edu: 'Beijing Jiaotong University · School of Automation & Intelligence · 2026 Undergraduate Honors Track | Beijing',
-    lbl_bili: 'Bilibili',
-    lbl_xhs: 'Xiaohongshu',
+    lbl_brand: 'Creator Brand',
+    lbl_xhs_id: 'Rednote ID',
+    lbl_dy_id: 'Douyin ID',
+    lbl_ks_id: 'Kuaishou ID',
     s01_title: 'Core Hard-Tech Engineering & Physical Prototypes',
     s02_title: 'Curated Open-Source Portfolio & Local AI Infrastructure',
     s02_intro: '8 curated public GitHub repositories (6 pinned flagships + profile & portfolio site, 70★ / 23 Forks · 100% MIT) paired with in-house low-latency device and telemetry engines.',
@@ -85,17 +89,17 @@ export const KPI_CARDS = [
   },
   {
     crimson: false,
-    num: { zh: '1,100+ 粉丝 · 1.5 万+ 赞', en: '1,100+ Fans · 15K+ Likes' },
+    num: { zh: '2,980+ 粉丝 · 3.5 万+ 赞', en: '2,980+ Fans · 35K+ Likes' },
     desc: {
-      zh: '抖音 879 粉/9,410 赞（周播 4.49 万）· B站 184 粉/5,605 赞 · YouTube 单条 2.95 万播',
-      en: 'Douyin 879 fans/9.4K likes (44.9K 7d views) · Bili 184/5.6K · YT 29.5K peak',
+      zh: '快手 1.5k粉/1.24万赞 · 抖音 879粉/9,410赞 · 小红书 385粉/7,739赞藏 · B站 184粉/5,605赞',
+      en: 'KS 1.5K/12.4K · DY 879/9.4K · XHS 385/7.7K · Bili 184/5.6K · YT 32.2K+ views',
     },
   },
 ];
 
 export const PITCH_HTML = {
-  zh: '<b>硬科技全栈创客定位：</b>入学首学期坚持「发现真实痛点 → 定义最小闭环 → 亲手交付实物、代码与传播增长」，独立贯通双层 STM32 PCB/SMT、端侧 AI 智能穿戴与 6 自由度具身原型、本机优先 MCP / 多智能体工具链，以及<b>全平台科技自媒体运营与爆款内容增长（累计 1,100+ 粉 / 1.5 万+ 赞）</b>。开放<b>具身智能、AI 穿戴硬件、本机 Agent 工具链与硬科技初创团队共创</b>。',
-  en: '<b>Builder Positioning:</b> Driven by a zero-to-one physical-to-software loop — spanning 2-layer STM32 PCBs, on-device AI wearables, local-first MCP/multi-agent engineering, and <b>multi-platform tech creator growth (1,100+ followers / 15K+ verified likes across Douyin, Bilibili, YouTube & XHS)</b>. Open to <b>Embodied AI, AI wearables, local-first agent systems, and hard-tech founding teams</b>.',
+  zh: '<b>硬科技全栈创客定位：</b>入学首学期坚持「发现真实痛点 → 定义最小闭环 → 亲手交付实物、代码与传播增长」，独立贯通双层 STM32 PCB/SMT、端侧 AI 智能穿戴与 6 自由度具身原型、本机优先 MCP / 多智能体工具链，以及<b>全平台科技自媒体运营与爆款内容增长（累计 2,980+ 粉 / 3.5 万+ 赞）</b>。开放<b>具身智能、AI 穿戴硬件、本机 Agent 工具链与硬科技初创团队共创</b>。',
+  en: '<b>Builder Positioning:</b> Driven by a zero-to-one physical-to-software loop — spanning 2-layer STM32 PCBs, on-device AI wearables, local-first MCP/multi-agent engineering, and <b>multi-platform tech creator growth (2,980+ followers / 35K+ verified likes & saves across Kuaishou, Douyin, Xiaohongshu, Bilibili & YouTube)</b>. Open to <b>Embodied AI, AI wearables, local-first agent systems, and hard-tech founding teams</b>.',
 };
 
 export const S01_FILTERS = [
@@ -344,14 +348,14 @@ export const HARDWARE_PLATES = [
   },
 ];
 
-// Spotlight Self-Media Growth & 3D/AI Media Pipelines (zero mini-game mention!)
+// Spotlight Verified 5-Platform Self-Media Growth (2,980+ Fans / 35K+ Likes) & 3D/AI Media Pipelines
 export const CREATIVE_HIGHLIGHTS = [
   {
-    pill: { zh: '1,100+ 粉丝 · 1.5 万+ 赞', en: '1,100+ Fans · 15K+ Likes', cls: 'pill-crimson' },
+    pill: { zh: '2,980+ 粉丝 · 3.5 万+ 赞', en: '2,980+ Fans · 35K+ Likes', cls: 'pill-crimson' },
     title: { zh: '全平台科技与 AI 自媒体矩阵（十四四十柿子）', en: 'Cross-Platform Tech & AI Creator Matrix (十四四十柿子)' },
     desc: {
-      zh: '覆盖抖音、B站、YouTube、小红书、快手、微信视频号、X、微博、知乎 8+ 渠道：抖音 879 粉 / 9,410 赞（近 7 日净增 +189 粉、播放 4.49 万，《譬如我》单条 1.09 万播）；B站合计 184 粉 / 5,605 赞；YouTube 31 订 / 3.22 万+ 公开播放（单条最高 2.95 万播）；小红书 6 粉 / 49 赞藏。',
-      en: 'Active across 8+ CN & global platforms: Douyin 879 fans / 9,410 likes (44.9K 7-day views, +189 net fans, 10.9K single-video hit); Bilibili 184 fans / 5,605 likes; YouTube 31 subs / 32.2K+ views (29.5K peak); Xiaohongshu 6 fans / 49 likes & saves.',
+      zh: '覆盖快手、抖音、小红书、B站、YouTube、微信视频号、X、微博等 8+ 渠道：快手 1,500+ 粉 / 1.24 万赞（《记得锁门》登快手热榜 17.26 万播）；抖音 879 粉（7日 +189）/ 9,410 赞 / 周播 4.49 万（单条 1.09 万播）；小红书 385 粉 / 7,739 赞藏（置顶开源笔记单条 2,450 赞）；B站合计 184 粉 / 5,605 赞；YouTube 31 订 / 3.22 万+ 播（单条最高 29,523 播）。',
+      en: 'Active across 8+ CN & global platforms: Kuaishou 1.5K+ fans / 12.4K likes (172.6K hot-list hit); Douyin 879 fans (+189 7d) / 9,410 likes (44.9K 7d views, 10.9K hit); Xiaohongshu 385 fans / 7,739 likes & saves (2,450 likes on pinned OSS note); Bilibili 184 fans / 5,605 likes; YouTube 31 subs / 32.2K+ views (29.5K peak).',
     },
   },
   {
@@ -366,10 +370,22 @@ export const CREATIVE_HIGHLIGHTS = [
 
 export const CHANNELS = [
   {
+    platform: { zh: '快手（主号）', en: 'Kuaishou (Main)' },
+    handle: '十四四十柿子 · 快手号 3599790979',
+    stat: { zh: '1,500+ 粉 · 1.24 万赞 · 热榜单条 17.26 万播', en: '1.5K+ Fans · 12.4K Likes · 172.6K Hot-List Hit' },
+    url: 'https://www.kuaishou.com/profile/3xwi3c9nzbg3df6',
+  },
+  {
     platform: { zh: '抖音（主号）', en: 'Douyin (Main)' },
-    handle: '十四四十柿子 · ID 55122247818',
+    handle: '十四四十柿子 · 抖音号 55122247818',
     stat: { zh: '879 粉（7日 +189）· 9,410 赞 · 周播 4.49 万', en: '879 Fans (+189 7d) · 9,410 Likes · 44.9K 7d Views' },
     url: 'https://v.douyin.com/MkoKs8jEjmw/',
+  },
+  {
+    platform: { zh: '小红书（主号）', en: 'Xiaohongshu (Rednote)' },
+    handle: '十四四十柿子 · 小红书号 95055617499',
+    stat: { zh: '385 粉 · 7,739 赞藏 · 置顶开源笔记 2,450 赞', en: '385 Fans · 7,739 Likes & Saves · 2,450-Like OSS Note' },
+    url: '',
   },
   {
     platform: { zh: '哔哩哔哩（全矩阵）', en: 'Bilibili (Network)' },
@@ -384,22 +400,10 @@ export const CHANNELS = [
     url: 'https://www.youtube.com/@xinglingwang-o8r',
   },
   {
-    platform: { zh: 'GitHub', en: 'GitHub' },
-    handle: '@shisisishi',
-    stat: { zh: '8 个精选公开仓库 · 70★ / 23 Forks', en: '8 Curated Public Repos · 70★ / 23 Forks' },
+    platform: { zh: 'GitHub & X', en: 'GitHub & X' },
+    handle: 'github.com/shisisishi · @shisisisshizi',
+    stat: { zh: '8 个精选公开仓库 · 70★ / 23 Forks · 海外开源传播', en: '8 Curated Public Repos · 70★ / 23 Forks · Global OSS' },
     url: 'https://github.com/shisisishi',
-  },
-  {
-    platform: { zh: '小红书 · 快手 · 微博', en: 'XHS · Kuaishou · Weibo' },
-    handle: '十四四十柿子',
-    stat: { zh: '小红书 6 粉 / 49 赞藏 · 快手/视频号/微博同步', en: 'XHS 6 Fans / 49 Likes · Kuaishou/Channels/Weibo' },
-    url: 'https://www.xiaohongshu.com/user/profile/5fb796950000000001003b3c',
-  },
-  {
-    platform: { zh: 'X (Twitter)', en: 'X (Twitter)' },
-    handle: '十四四十柿子 · @shisisisshizi',
-    stat: { zh: '10 条动态 · 8 组媒体 · 英文科技与开源传播', en: '10 Posts · 8 Media · Global Tech & OSS Demos' },
-    url: 'https://x.com/shisisisshizi',
   },
 ];
 
@@ -508,10 +512,10 @@ export const SKILL_CARDS = [
 export const EXEC_BANNER = {
   zh: {
     title: '硬科技 × AI 共创即战力（从 0 到 1 硬件原型 + 开源 + 自媒体增长闭环）',
-    body: '兼顾<b>底层硬件动手能力</b>（双层 PCB 打样、焊接点亮、结构装配、MCU 闭环固件）、<b>端侧 AI 与本机 Agent 工具链效率</b>（已获 10 万融资的智能眼镜原型 + 67★ 开源社区 + 过审小程序）与<b>全平台自媒体增长实绩</b>（累计 1,100+ 粉丝 / 1.5 万+ 获赞、抖音周播 4.49 万、YouTube 单条 2.95 万播）。欢迎硬科技创业团队、高校创新实验室与训练营导师随时交流！',
+    body: '兼顾<b>底层硬件动手能力</b>（双层 PCB 打样、焊接点亮、结构装配、MCU 闭环固件）、<b>端侧 AI 与本机 Agent 工具链效率</b>（已获 10 万融资的智能眼镜原型 + 67★ 开源社区 + 过审小程序）与<b>全平台自媒体增长实绩</b>（累计 2,980+ 粉丝 / 3.5 万+ 获赞、快手热榜 17.26 万播、小红书置顶开源笔记 2,450 赞、YouTube 单条 2.95 万播）。欢迎硬科技创业团队、高校创新实验室与训练营导师随时交流！',
   },
   en: {
     title: 'Hard-Tech × AI Execution Readiness (0-to-1 Hardware, Open Source & Creator Growth)',
-    body: 'Combining <b>hands-on hardware ownership</b> (2-layer PCBs, soldering, CAD, closed-loop MCU firmware), <b>Edge-AI & local-first Agent engineering</b> (¥100K-funded smart glasses prototype, 67★ OSS flagship, approved WeChat Mini-Program), and <b>proven multi-platform growth</b> (1,100+ fans, 15K+ likes, 44.9K weekly Douyin views, 29.5K YouTube peak). Open to founding teams, research labs, and hard-tech mentors.',
+    body: 'Combining <b>hands-on hardware ownership</b> (2-layer PCBs, soldering, CAD, closed-loop MCU firmware), <b>Edge-AI & local-first Agent engineering</b> (¥100K-funded smart glasses prototype, 67★ OSS flagship, approved WeChat Mini-Program), and <b>proven multi-platform growth</b> (2,980+ fans, 35K+ likes & saves, 172.6K Kuaishou hot-list hit, 2,450-like XHS OSS note, 29.5K YouTube peak). Open to founding teams, research labs, and hard-tech mentors.',
   },
 };

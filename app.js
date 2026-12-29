@@ -244,8 +244,9 @@ function renderS04() {
     `
   ).join('');
 
-  document.getElementById('s04-channels').innerHTML = CHANNELS.map(
-    (ch) => `
+  document.getElementById('s04-channels').innerHTML = CHANNELS.map((ch) =>
+    ch.url
+      ? `
       <a class="channel-card" href="${ch.url}" target="_blank" rel="noopener noreferrer">
         <div class="channel-top">
           <span>${t(ch.platform)}</span>
@@ -254,6 +255,15 @@ function renderS04() {
         <div class="channel-handle">${ch.handle}</div>
         <div class="channel-stat">${t(ch.stat)}</div>
       </a>
+    `
+      : `
+      <div class="channel-card is-static">
+        <div class="channel-top">
+          <span>${t(ch.platform)}</span>
+        </div>
+        <div class="channel-handle">${ch.handle}</div>
+        <div class="channel-stat">${t(ch.stat)}</div>
+      </div>
     `
   ).join('');
 

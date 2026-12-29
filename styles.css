@@ -388,47 +388,37 @@ button {
   gap: 8px;
 }
 
-.pub-link {
+.pub-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 11px;
+  padding: 5px 11px;
   border-radius: var(--radius-sm);
   background: var(--panel);
   border: 1px solid var(--border);
-  font-size: 12.5px;
+  font-size: 12.4px;
   color: var(--slate);
-  transition: border-color 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+  cursor: default;
+  user-select: text;
 }
 
-.pub-link b {
+.pub-chip b {
   color: var(--ink);
   font-weight: 700;
 }
 
-.pub-link:hover {
-  border-color: var(--crimson-border);
-  background: var(--crimson-soft);
-  color: var(--crimson);
+.pub-chip span {
+  font-family: var(--font-mono);
+  font-size: 12px;
 }
 
-.pub-link:hover b {
-  color: var(--crimson);
-}
-
-.pub-link.is-primary {
+.pub-chip.is-primary {
   background: #0F172A;
   border-color: #0F172A;
   color: #E2E8F0;
 }
 
-.pub-link.is-primary b {
-  color: #FFFFFF;
-}
-
-.pub-link.is-primary:hover {
-  background: var(--crimson);
-  border-color: var(--crimson);
+.pub-chip.is-primary b {
   color: #FFFFFF;
 }
 
@@ -1014,7 +1004,16 @@ button {
   transition: border-color 160ms var(--ease), background-color 160ms var(--ease);
 }
 
-.channel-card:hover {
+.channel-card.is-static {
+  cursor: default;
+}
+
+.channel-card.is-static:hover {
+  border-color: var(--border);
+  background: var(--panel);
+}
+
+.channel-card:not(.is-static):hover {
   border-color: var(--crimson-border);
   background: var(--crimson-soft);
 }
