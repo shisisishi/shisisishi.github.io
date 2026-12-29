@@ -366,22 +366,21 @@ export const HARDWARE_PLATES = [
   },
 ];
 
-// Spotlight Verified 5-Platform Self-Media Growth (2,980+ Fans / 35K+ Likes) & 3D/AI Media Pipelines
 export const CREATIVE_HIGHLIGHTS = [
   {
     pill: { zh: '2,980+ 粉丝 · 3.5 万+ 赞', en: '2,980+ Fans · 35K+ Likes', cls: 'pill-crimson' },
     title: { zh: '全平台科技与 AI 自媒体矩阵（十四四十柿子）', en: 'Cross-Platform Tech & AI Creator Matrix (十四四十柿子)' },
     desc: {
-      zh: '覆盖快手、抖音、小红书、B站、YouTube、微信视频号、X、微博等 8+ 渠道：快手 1,500+ 粉 / 1.24 万赞（《记得锁门》登快手热榜 17.26 万播）；抖音 879 粉（7日 +189）/ 9,410 赞 / 周播 4.49 万（单条 1.09 万播）；小红书 385 粉 / 7,739 赞藏（置顶开源笔记单条 2,450 赞）；B站合计 184 粉 / 5,605 赞；YouTube 31 订 / 3.22 万+ 播（单条最高 29,523 播）。',
-      en: 'Active across 8+ CN & global platforms: Kuaishou 1.5K+ fans / 12.4K likes (172.6K hot-list hit); Douyin 879 fans (+189 7d) / 9,410 likes (44.9K 7d views, 10.9K hit); Xiaohongshu 385 fans / 7,739 likes & saves (2,450 likes on pinned OSS note); Bilibili 184 fans / 5,605 likes; YouTube 31 subs / 32.2K+ views (29.5K peak).',
+      zh: '跨平台累计 2,980+ 粉丝 · 3.5 万+ 获赞与收藏 — 快手 1,500+ 粉 / 1.24 万获赞；抖音 879 粉 / 9,410 获赞；小红书 385 粉 / 7,739 获赞与收藏；B 站 184 粉 / 5,605 获赞；YouTube 31 订阅 / 3.22 万+ 播放。',
+      en: '2,980+ followers · 35K+ likes & saves across platforms — Kuaishou 1,500+ fans / 12.4K likes; Douyin 879 fans / 9,410 likes; Xiaohongshu 385 fans / 7,739 likes & saves; Bilibili 184 fans / 5,605 likes; YouTube 31 subs / 32.2K+ views.',
     },
   },
   {
-    pill: { zh: '3D 世界 & 4K60 影像管线', en: '3D World & 4K60 Media Pipeline', cls: 'pill-cobalt' },
-    title: { zh: '北交大 1:2 3D 实景校园、Blender/Remotion 与 AI 影像工业化', en: 'BJTU 1:2 3D Campus, Blender/Remotion & AI Video Production' },
+    pill: { zh: '影像与 3D 管线', en: '3D & AI Video Pipeline', cls: 'pill-cobalt' },
+    title: { zh: 'Blender / Remotion / AI 影像管线与北交大 3D 校园', en: 'Blender / Remotion / AI Video Pipelines & BJTU 3D Campus' },
     desc: {
-      zh: '基于 OSM 坐标 1:2 复刻北交大 3D 校园浮岛（1.68 MiB GLB，WowLand 554 次游玩）；沉淀 Blender 5.2 / Remotion / AI 影像工业化管线及自研 ONNX+光流零黑边锁头稳像引擎 suotou_engine，稳定产出原生 4K60 MV 与爆款科技短片。',
-      en: 'Built 1:2 OSM-accurate BJTU 3D campus world (1.68 MiB GLB, 554 WowLand plays), alongside Blender 5.2 / Remotion / AI animation pipelines and zero-border NVENC head-lock engine suotou_engine.',
+      zh: '沉淀 Blender 5.2 / Remotion / AI 影像工业化管线与 WowLand 北交大 1:2 3D 实景校园，能为硬科技产品快速提供高质量 Demo 视频与全平台冷启动支持。',
+      en: 'Industrialized Blender 5.2 / Remotion / AI video workflows paired with the 1:2 OSM BJTU 3D campus world, delivering crisp product demo films and multi-platform launch reach.',
     },
   },
 ];
@@ -390,37 +389,37 @@ export const CHANNELS = [
   {
     platform: { zh: '快手（主号）', en: 'Kuaishou (Main)' },
     handle: '十四四十柿子 · 快手号 3599790979',
-    stat: { zh: '1,500+ 粉 · 1.24 万赞 · 热榜单条 17.26 万播', en: '1.5K+ Fans · 12.4K Likes · 172.6K Hot-List Hit' },
+    stat: { zh: '1,500+ 粉 · 1.24 万获赞', en: '1,500+ Fans · 12.4K Likes' },
     url: 'https://www.kuaishou.com/profile/3xwi3c9nzbg3df6',
   },
   {
     platform: { zh: '抖音（主号）', en: 'Douyin (Main)' },
     handle: '十四四十柿子 · 抖音号 55122247818',
-    stat: { zh: '879 粉（7日 +189）· 9,410 赞 · 周播 4.49 万', en: '879 Fans (+189 7d) · 9,410 Likes · 44.9K 7d Views' },
+    stat: { zh: '879 粉 · 9,410 获赞', en: '879 Fans · 9,410 Likes' },
     url: 'https://v.douyin.com/MkoKs8jEjmw/',
   },
   {
     platform: { zh: '小红书（主号）', en: 'Xiaohongshu (Rednote)' },
     handle: '十四四十柿子 · 小红书号 95055617499',
-    stat: { zh: '385 粉 · 7,739 赞藏 · 置顶开源笔记 2,450 赞', en: '385 Fans · 7,739 Likes & Saves · 2,450-Like OSS Note' },
+    stat: { zh: '385 粉 · 7,739 获赞与收藏', en: '385 Fans · 7,739 Likes & Saves' },
     url: '',
   },
   {
     platform: { zh: '哔哩哔哩（全矩阵）', en: 'Bilibili (Network)' },
     handle: '十四四十柿子 · UID 3747589977542186',
-    stat: { zh: '合计 184 粉 · 5,605 赞（主号 154 粉 / 5,248 赞）', en: '184 Total Fans · 5,605 Likes (Main 154 / 5,248)' },
+    stat: { zh: '184 粉 · 5,605 获赞', en: '184 Fans · 5,605 Likes' },
     url: 'https://space.bilibili.com/3747589977542186',
   },
   {
     platform: { zh: 'YouTube（海外双频道）', en: 'YouTube Channels' },
     handle: '@xinglingwang-o8r · @wang-v9x9f',
-    stat: { zh: '31 订阅 · 3.22 万+ 播放 · 单条最高 29,523 播', en: '31 Subs · 32.2K+ Views · 29,523-View Peak' },
+    stat: { zh: '31 订阅 · 3.22 万+ 播放', en: '31 Subs · 32.2K+ Views' },
     url: 'https://www.youtube.com/@xinglingwang-o8r',
   },
   {
     platform: { zh: 'GitHub & X', en: 'GitHub & X' },
     handle: 'github.com/shisisishi · @shisisisshizi',
-    stat: { zh: '8 个精选公开仓库 · 70★ / 23 Forks · 海外开源传播', en: '8 Curated Public Repos · 70★ / 23 Forks · Global OSS' },
+    stat: { zh: '8 个精选公开仓库 · 70★ / 23 Forks', en: '8 Curated Public Repos · 70★ / 23 Forks' },
     url: 'https://github.com/shisisishi',
   },
 ];
@@ -519,10 +518,10 @@ export const SKILL_CARDS = [
   },
   {
     crimson: true,
-    title: { zh: '商业化与自媒体增长', en: 'Commercialization & Creator Growth' },
+    title: { zh: '产品视觉与自媒体增长', en: 'Product Media & Creator Growth' },
     body: {
-      zh: '0→1 产品原型与履约闭环 · AI 影像与 3D 渲染（Blender / Remotion）· 全平台自媒体运营与路演 Pitch',
-      en: '0-to-1 Product Prototyping & Fulfillment · AI Video & 3D Rendering (Blender / Remotion) · Multi-Platform Creator Ops & Pitching',
+      zh: '0→1 产品原型与路演 Pitch · AI 影像与 3D 渲染（Blender / Remotion）· 全平台自媒体内容与冷启动运营',
+      en: '0-to-1 Product Prototyping & Pitching · AI Video & 3D Rendering (Blender / Remotion) · Multi-Platform Creator Content & Cold-Start Ops',
     },
   },
 ];
@@ -530,10 +529,10 @@ export const SKILL_CARDS = [
 export const EXEC_BANNER = {
   zh: {
     title: '硬科技 × AI 共创即战力（从 0 到 1 硬件原型 + 开源 + 自媒体增长闭环）',
-    body: '兼顾<b>底层硬件动手能力</b>（双层 PCB 打样、焊接点亮、结构装配、MCU 闭环固件）、<b>端侧 AI 与本机 Agent 工具链效率</b>（已获 10 万融资的智能眼镜原型 + 67★ 开源社区 + 过审小程序）与<b>全平台自媒体增长实绩</b>（累计 2,980+ 粉丝 / 3.5 万+ 获赞、快手热榜 17.26 万播、小红书置顶开源笔记 2,450 赞、YouTube 单条 2.95 万播）。欢迎硬科技创业团队、高校创新实验室与训练营导师随时交流！',
+    body: '兼顾<b>底层硬件动手能力</b>（双层 PCB 打样、焊接点亮、结构装配、MCU 闭环固件）、<b>端侧 AI 与本机 Agent 工具链效率</b>（已获 10 万融资的智能眼镜原型 + 67★ 开源社区 + 过审小程序）与<b>全平台自媒体增长实绩</b>（累计 2,980+ 粉丝 / 3.5 万+ 获赞与收藏）。欢迎硬科技创业团队、高校创新实验室与训练营导师随时交流！',
   },
   en: {
     title: 'Hard-Tech × AI Execution Readiness (0-to-1 Hardware, Open Source & Creator Growth)',
-    body: 'Combining <b>hands-on hardware ownership</b> (2-layer PCBs, soldering, CAD, closed-loop MCU firmware), <b>Edge-AI & local-first Agent engineering</b> (¥100K-funded smart glasses prototype, 67★ OSS flagship, approved WeChat Mini-Program), and <b>proven multi-platform growth</b> (2,980+ fans, 35K+ likes & saves, 172.6K Kuaishou hot-list hit, 2,450-like XHS OSS note, 29.5K YouTube peak). Open to founding teams, research labs, and hard-tech mentors.',
+    body: 'Combining <b>hands-on hardware ownership</b> (2-layer PCBs, soldering, CAD, closed-loop MCU firmware), <b>Edge-AI & local-first Agent engineering</b> (¥100K-funded smart glasses prototype, 67★ OSS flagship, approved WeChat Mini-Program), and <b>proven multi-platform growth</b> (2,980+ followers & 35K+ likes & saves). Open to founding teams, research labs, and hard-tech mentors.',
   },
 };
