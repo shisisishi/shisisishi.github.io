@@ -132,7 +132,7 @@ function renderS01List() {
               <h3 class="proj-title">${t(p.title)}</h3>
               <span class="proj-role">${t(p.role)}</span>
             </div>
-            <span class="proj-date">${p.date}</span>
+            <span class="proj-date">${t(p.date)}</span>
           </div>
           <ul class="proj-bullets">${bullets}</ul>
           ${links}
