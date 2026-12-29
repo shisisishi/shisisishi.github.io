@@ -186,7 +186,7 @@ function renderHardwareProof() {
             width="${plate.width}"
             height="${plate.height}"
             alt="${t(plate.title)}"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </div>
