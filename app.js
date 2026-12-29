@@ -1,28 +1,30 @@
 import {
   UI_COPY,
-  PROOF_METRICS,
-  CATEGORIES,
-  SYSTEMS,
+  KPI_CARDS,
+  PITCH_HTML,
+  S01_FILTERS,
+  S01_PROJECTS,
+  OSS_REPOS,
+  INHOUSE_SYSTEMS,
   HARDWARE_PLATES,
-  SPEC_LAYERS,
+  CREATIVE_HIGHLIGHTS,
   CHANNELS,
   FEATURED_WORKS,
-  MILESTONES,
-  ETHOS,
+  HONORS,
+  SKILL_CARDS,
+  EXEC_BANNER,
 } from './data.js';
 
-let currentLang = 'en';
-let currentCategory = 'all';
+let currentLang = 'zh';
+let currentCat = 'all';
 
-const t = (val) => (typeof val === 'string' ? val : val[currentLang] || val.en);
+const t = (val) => (typeof val === 'string' ? val : val[currentLang] || val.zh);
 
 function initPreferences() {
   try {
-    const savedLang = localStorage.getItem('shizi_lang');
-    if (savedLang === 'en' || savedLang === 'zh') {
-      currentLang = savedLang;
-    } else if (navigator.language && navigator.language.toLowerCase().startsWith('zh')) {
-      currentLang = 'zh';
+    const saved = localStorage.getItem('shizi_resume_lang');
+    if (saved === 'zh' || saved === 'en') {
+      currentLang = saved;
     }
   } catch (e) {}
 }
@@ -30,11 +32,9 @@ function initPreferences() {
 function setTheme(next) {
   document.documentElement.setAttribute('data-theme', next);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
-    meta.setAttribute('content', next === 'dark' ? '#0B0E11' : '#F7F6F2');
-  }
+  if (meta) meta.setAttribute('content', next === 'dark' ? '#0F141C' : '#FFFFFF');
   try {
-    localStorage.setItem('shizi_theme', next);
+    localStorage.setItem('shizi_resume_theme', next);
   } catch (e) {}
 }
 
@@ -42,7 +42,7 @@ function setLang(lang) {
   currentLang = lang;
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   try {
-    localStorage.setItem('shizi_lang', lang);
+    localStorage.setItem('shizi_resume_lang', lang);
   } catch (e) {}
 
   document.querySelectorAll('.lang-btn').forEach((btn) => {
@@ -57,41 +57,41 @@ function setLang(lang) {
 function applyStaticCopy() {
   const dict = UI_COPY[currentLang];
   document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.dataset.i18n;
-    if (dict[key]) el.textContent = dict[key];
+    const k = el.dataset.i18n;
+    if (dict[k]) el.textContent = dict[k];
   });
 }
 
-function renderProofBar() {
-  const root = document.getElementById('proof-bar');
-  root.innerHTML = PROOF_METRICS.map(
-    (item) => `
-      <div class="proof-card">
-        <div class="proof-value">${item.value}</div>
-        <div class="proof-label">${t(item.label)}</div>
-        <div class="proof-sub">${t(item.sub)}</div>
+function renderTopCards() {
+  document.getElementById('kpi-row').innerHTML = KPI_CARDS.map(
+    (c) => `
+      <div class="kpi-card${c.crimson ? ' is-crimson' : ''}">
+        <div class="kpi-num">${t(c.num)}</div>
+        <div class="kpi-desc">${t(c.desc)}</div>
       </div>
     `
   ).join('');
+
+  document.getElementById('pitch-callout').innerHTML = PITCH_HTML[currentLang];
 }
 
-function renderFilterBar() {
-  const root = document.getElementById('filter-bar');
-  root.innerHTML = CATEGORIES.map((cat) => {
+function renderS01Filters() {
+  const root = document.getElementById('s01-filters');
+  root.innerHTML = S01_FILTERS.map((f) => {
     const count =
-      cat.id === 'all'
-        ? SYSTEMS.length
-        : SYSTEMS.filter((s) => s.category === cat.id).length;
-    const active = cat.id === currentCategory;
+      f.id === 'all'
+        ? S01_PROJECTS.length
+        : S01_PROJECTS.filter((p) => p.cat === f.id).length;
+    const active = f.id === currentCat;
     return `
       <button
         type="button"
         class="filter-tab${active ? ' is-active' : ''}"
         role="tab"
         aria-selected="${active ? 'true' : 'false'}"
-        data-category="${cat.id}"
+        data-cat="${f.id}"
       >
-        <span>${t(cat.label)}</span>
+        <span>${t(f.label)}</span>
         <span class="filter-count">${count}</span>
       </button>
     `;
@@ -99,57 +99,82 @@ function renderFilterBar() {
 
   root.querySelectorAll('.filter-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      currentCategory = btn.dataset.category;
-      renderFilterBar();
-      renderSystems();
+      currentCat = btn.dataset.cat;
+      renderS01Filters();
+      renderS01List();
     });
   });
 }
 
-function renderSystems() {
-  const root = document.getElementById('systems-grid');
+function renderS01List() {
+  const root = document.getElementById('s01-list');
   const items =
-    currentCategory === 'all'
-      ? SYSTEMS
-      : SYSTEMS.filter((s) => s.category === currentCategory);
+    currentCat === 'all'
+      ? S01_PROJECTS
+      : S01_PROJECTS.filter((p) => p.cat === currentCat);
 
   root.innerHTML = items
-    .map((sys) => {
-      const badgeTone = `badge-${sys.badge.tone || 'neutral'}`;
-      const metricsHtml = sys.metrics
-        .map((m) => `<span class="metric-chip">${m}</span>`)
-        .join('');
-      const tagsHtml = sys.tags
-        .map((tg) => `<span class="tag">${tg}</span>`)
-        .join('');
-      const linksHtml = sys.links
-        .map(
-          (lnk) => `
-            <a class="sys-link" href="${lnk.url}" target="_blank" rel="noopener noreferrer">
-              <span>${t(lnk.label)}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          `
-        )
-        .join('');
+    .map((p) => {
+      const bullets = p.bullets[currentLang].map((b) => `<li>${b}</li>`).join('');
+      const links = p.links.length
+        ? `<div class="proj-links">${p.links
+            .map(
+              (l) =>
+                `<a class="inline-action" href="${l.url}" target="_blank" rel="noopener noreferrer">${t(l.label)}</a>`
+            )
+            .join('')}</div>`
+        : '';
 
       return `
-        <article class="sys-card">
-          <div class="sys-meta">
-            <span class="sys-domain">${t(sys.domain)}</span>
-            <span class="sys-badge ${badgeTone}">${t(sys.badge)}</span>
+        <article class="proj-card">
+          <div class="proj-head">
+            <div class="proj-title-wrap">
+              <h3 class="proj-title">${t(p.title)}</h3>
+              <span class="proj-role">${t(p.role)}</span>
+            </div>
+            <span class="proj-date">${p.date}</span>
           </div>
-          <h3 class="sys-title">${t(sys.title)}</h3>
-          <p class="sys-summary">${t(sys.summary)}</p>
-          <div class="sys-metrics">${metricsHtml}</div>
-          <div class="sys-footer">
-            <div class="sys-tags">${tagsHtml}</div>
-            ${linksHtml ? `<div class="sys-links">${linksHtml}</div>` : ''}
-          </div>
+          <ul class="proj-bullets">${bullets}</ul>
+          ${links}
         </article>
       `;
     })
     .join('');
+}
+
+function renderS02() {
+  document.getElementById('s02-oss').innerHTML = OSS_REPOS.map(
+    (r) => `
+      <article class="oss-card${r.flagship ? ' is-flagship' : ''}">
+        <div class="oss-top">
+          <span class="oss-name">${r.name}</span>
+          <span class="pill ${r.pill.cls}">${t(r.pill)}</span>
+        </div>
+        <p class="oss-desc">${t(r.desc)}</p>
+        <div class="oss-metrics">
+          ${r.metrics.map((m) => `<span class="m-chip">${m}</span>`).join('')}
+        </div>
+        <div class="oss-foot">
+          ${r.links
+            .map(
+              (l) =>
+                `<a class="inline-action" href="${l.url}" target="_blank" rel="noopener noreferrer">${t(l.label)}</a>`
+            )
+            .join('')}
+        </div>
+      </article>
+    `
+  ).join('');
+
+  document.getElementById('s02-inhouse').innerHTML = INHOUSE_SYSTEMS.map(
+    (item) => `
+      <article class="inhouse-card">
+        <span class="pill ${item.pill.cls}">${t(item.pill)}</span>
+        <h3>${t(item.title)}</h3>
+        <p>${t(item.desc)}</p>
+      </article>
+    `
+  ).join('');
 }
 
 function openLightbox(plate) {
@@ -169,9 +194,8 @@ function openLightbox(plate) {
   }
 }
 
-function renderHardwareProof() {
+function renderS03() {
   const root = document.getElementById('proof-gallery');
-  if (!root) return;
   root.innerHTML = HARDWARE_PLATES.map(
     (plate) => `
       <button
@@ -192,8 +216,8 @@ function renderHardwareProof() {
         </div>
         <div class="plate-body">
           <div class="plate-top">
-            <span class="mono-label">${t(plate.kicker)}</span>
-            <span class="plate-zoom-hint" aria-hidden="true">${t(plate.zoom)}</span>
+            <span class="mono-kicker">${t(plate.kicker)}</span>
+            <span class="plate-zoom" aria-hidden="true">${t(plate.zoom)}</span>
           </div>
           <h3 class="plate-title">${t(plate.title)}</h3>
           <p class="plate-caption">${t(plate.caption)}</p>
@@ -210,42 +234,21 @@ function renderHardwareProof() {
   });
 }
 
-function renderSpecs() {
-  const root = document.getElementById('spec-grid');
-  root.innerHTML = SPEC_LAYERS.map(
-    (layer) => `
-      <article class="spec-card">
-        <div class="spec-head">
-          <span class="spec-icon ${layer.tone}" aria-hidden="true">${layer.code}</span>
-          <div>
-            <h3>${t(layer.title)}</h3>
-            <p>${t(layer.sub)}</p>
-          </div>
-        </div>
-        <div class="spec-rows">
-          ${layer.rows
-            .map(
-              (r) => `
-                <div class="spec-row">
-                  <div class="spec-key">${t(r.key)}</div>
-                  <div class="spec-val">${t(r.val)}</div>
-                </div>
-              `
-            )
-            .join('')}
-        </div>
+function renderS04() {
+  document.getElementById('s04-creative').innerHTML = CREATIVE_HIGHLIGHTS.map(
+    (c) => `
+      <article class="creative-card">
+        <h3><span class="pill ${c.pill.cls}">${t(c.pill)}</span>${t(c.title)}</h3>
+        <p>${t(c.desc)}</p>
       </article>
     `
   ).join('');
-}
 
-function renderChannels() {
-  const root = document.getElementById('channels-grid');
-  root.innerHTML = CHANNELS.map(
+  document.getElementById('s04-channels').innerHTML = CHANNELS.map(
     (ch) => `
       <a class="channel-card" href="${ch.url}" target="_blank" rel="noopener noreferrer">
         <div class="channel-top">
-          <span class="channel-platform">${t(ch.platform)}</span>
+          <span>${t(ch.platform)}</span>
           <span class="channel-arrow" aria-hidden="true">↗</span>
         </div>
         <div class="channel-handle">${ch.handle}</div>
@@ -253,57 +256,72 @@ function renderChannels() {
       </a>
     `
   ).join('');
-}
 
-function renderWorks() {
-  const root = document.getElementById('works-list');
-  root.innerHTML = FEATURED_WORKS.map(
+  document.getElementById('s04-works').innerHTML = FEATURED_WORKS.map(
     (w) => `
       <a class="work-row" href="${w.url}" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="work-title">${t(w.title)}</div>
           <div class="work-meta">${w.meta}</div>
         </div>
-        <span class="work-tag">${w.tag} ↗</span>
+        <span class="work-tag">${w.tag}</span>
       </a>
     `
   ).join('');
 }
 
-function renderMilestones() {
-  const root = document.getElementById('timeline');
-  root.innerHTML = MILESTONES.map(
-    (m) => `
-      <li class="timeline-item">
-        <div class="timeline-date">${m.date}</div>
-        <h3 class="timeline-title">${t(m.title)}</h3>
-        <p class="timeline-desc">${t(m.desc)}</p>
-      </li>
-    `
-  ).join('');
-
-  const ethosRoot = document.getElementById('ethos-strip');
-  ethosRoot.innerHTML = ETHOS.map(
-    (e) => `
-      <div class="ethos-card">
-        <strong>${t(e.title)}</strong>
-        <p>${t(e.desc)}</p>
+function renderS05() {
+  document.getElementById('s05-honors').innerHTML = HONORS.map(
+    (h) => `
+      <div class="honor-row">
+        <div><span class="pill ${h.pill.cls}">${t(h.pill)}</span>${h.text[currentLang]}</div>
+        <span class="honor-date">${h.date}</span>
       </div>
     `
   ).join('');
+
+  document.getElementById('s05-skills').innerHTML = SKILL_CARDS.map(
+    (s) => `
+      <article class="skill-card${s.crimson ? ' is-crimson' : ''}">
+        <h3>${t(s.title)}</h3>
+        <div>${t(s.body)}</div>
+      </article>
+    `
+  ).join('');
+
+  const b = EXEC_BANNER[currentLang];
+  document.getElementById('s05-banner').innerHTML = `
+    <div class="exec-banner-title">
+      <span class="exec-dot" aria-hidden="true"></span>
+      <span>${b.title}</span>
+    </div>
+    <p>${b.body}</p>
+  `;
 }
 
 function renderAll() {
   applyStaticCopy();
-  renderProofBar();
-  renderFilterBar();
-  renderSystems();
-  renderHardwareProof();
-  renderSpecs();
-  renderChannels();
-  renderWorks();
-  renderMilestones();
+  renderTopCards();
+  renderS01Filters();
+  renderS01List();
+  renderS02();
+  renderS03();
+  renderS04();
+  renderS05();
 }
+
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme') || 'light';
+  setTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+document.getElementById('print-btn').addEventListener('click', () => {
+  window.print();
+});
+
+document.querySelectorAll('.lang-btn').forEach((btn) => {
+  btn.addEventListener('click', () => setLang(btn.dataset.lang));
+});
 
 const lightbox = document.getElementById('lightbox');
 if (lightbox) {
@@ -312,15 +330,6 @@ if (lightbox) {
     if (e.target === lightbox) lightbox.close();
   });
 }
-
-document.getElementById('theme-toggle').addEventListener('click', () => {
-  const cur = document.documentElement.getAttribute('data-theme') || 'light';
-  setTheme(cur === 'dark' ? 'light' : 'dark');
-});
-
-document.querySelectorAll('.lang-btn').forEach((btn) => {
-  btn.addEventListener('click', () => setLang(btn.dataset.lang));
-});
 
 initPreferences();
 setLang(currentLang);
