@@ -2,6 +2,7 @@ export const UI_COPY = {
   en: {
     skip: 'Skip to content',
     nav_systems: 'Systems',
+    nav_proof: 'Hardware Proof',
     nav_stack: 'Spec Sheet',
     nav_channels: 'Channels',
     nav_milestones: 'Milestones',
@@ -27,17 +28,21 @@ export const UI_COPY = {
     systems_title: 'Built, Measured & Shipped',
     systems_desc:
       'Every entry pairs measured telemetry with direct links to public repositories, live demos, or shipped releases.',
-    stack_kicker: '02 · FULL-STACK TECHNICAL SPEC SHEET',
+    proof_kicker: '02 · HARDWARE & BENCH PROOF',
+    proof_title: 'Physical PCBs, CAD & Closed-Loop Benches',
+    proof_desc:
+      'Manufactured boards, soldered test rigs, mechanical assemblies, and real calibration data — click any plate to inspect full resolution.',
+    stack_kicker: '03 · FULL-STACK TECHNICAL SPEC SHEET',
     stack_title: 'Hardware-to-Agent Capability Matrix',
     stack_desc:
       'End-to-end ownership across electronics, edge inference, local-first agent orchestration, and visual delivery.',
-    channels_kicker: '03 · SELF-MEDIA & TECHNICAL DISTRIBUTION',
+    channels_kicker: '04 · SELF-MEDIA & TECHNICAL DISTRIBUTION',
     channels_title: 'Creator Matrix — 十四四十柿子 & shisisishi',
     channels_desc:
       'Building in public across open-source registries and video platforms — turning engineering systems into visual demos that travel.',
     works_title: 'Featured Public Releases & Video Demos',
     works_sub: 'VERIFIED LIVE URLS',
-    milestones_kicker: '04 · HONORS, COMPETITIONS & TIMELINE',
+    milestones_kicker: '05 · HONORS, COMPETITIONS & TIMELINE',
     milestones_title: 'Execution Velocity (2026–2027)',
     milestones_desc:
       'From freshman first semester at Beijing Jiaotong University to hackathon first prizes, open-source traction, and 2027 robotics builds.',
@@ -48,6 +53,7 @@ export const UI_COPY = {
   zh: {
     skip: '跳到正文',
     nav_systems: '代表系统',
+    nav_proof: '硬件实证',
     nav_stack: '技术栈',
     nav_channels: '自媒体矩阵',
     nav_milestones: '里程碑',
@@ -72,15 +78,18 @@ export const UI_COPY = {
     systems_kicker: '01 · 代表系统与工程实绩',
     systems_title: '真实落地，数据验证',
     systems_desc: '每一项作品均附实测工程指标与可点击的开源仓库、在线演示或已发布成品入口。',
-    stack_kicker: '02 · 全栈技术规格表',
+    proof_kicker: '02 · 硬件打样与台架实证',
+    proof_title: '实体 PCB、机械结构与闭环实验台架',
+    proof_desc: '从嘉立创 SMT 定制板、焊接点亮、61 件机械夹爪到闭环测速与视觉标定，点击任意图版放大查看细节。',
+    stack_kicker: '03 · 全栈技术规格表',
     stack_title: '从焊盘到智能体的四层能力矩阵',
     stack_desc: '覆盖电子硬件、端侧视觉语音、本机多智能体底座与互动视觉交付的完整闭环。',
-    channels_kicker: '03 · 自媒体与技术传播矩阵',
+    channels_kicker: '04 · 自媒体与技术传播矩阵',
     channels_title: '公开频道 — 十四四十柿子 & shisisishi',
     channels_desc: '在开源社区与视频平台同步公开构建，把复杂硬科技系统转化为高传播力的真实演示。',
     works_title: '精选公开作品与演示视频',
     works_sub: '已验证公开链接',
-    milestones_kicker: '04 · 荣誉、竞赛与时间线',
+    milestones_kicker: '05 · 荣誉、竞赛与时间线',
     milestones_title: '交付节奏（2026–2027）',
     milestones_desc: '大一首学期即横跨具身黑客松一等奖、机甲大师五组全满贯、开源社区增长与 2027 竞赛研发。',
     footer_note: '北京交通大学 · 自动化与智能学院 · 欢迎具身智能、AI 穿戴硬件与本机 Agent 方向交流合作。',
@@ -432,6 +441,63 @@ export const SYSTEMS = [
       { label: { en: 'Calculus Viz', zh: '微分可视化' }, url: 'https://shisisishi.github.io/derivative-viz/' },
       { label: { en: 'Full Archive', zh: '完整档案' }, url: 'https://shisisishi.github.io/project-showcase/' },
     ],
+  },
+];
+
+export const HARDWARE_PLATES = [
+  {
+    id: 'c1-pcb',
+    src: './assets/hw-c1-mainboard-pcb.jpg',
+    width: 900,
+    height: 900,
+    stage: 'stage-dark',
+    wide: false,
+    kicker: { en: 'PCB / SMT · 98×96 mm 2-LAYER', zh: 'PCB / SMT · 98×96 mm 双层板' },
+    zoom: { en: 'Inspect ↗', zh: '放大查看 ↗' },
+    title: {
+      en: 'Sanwang Yuxing C1 Mainboard (P1.2)',
+      zh: '三王驭行 C1 单主板（P1.2 嘉立创降本贴片版）',
+    },
+    caption: {
+      en: 'STM32F103 electromagnetic mainboard with 4× TLV9051 op-amp front-ends and polarity-keyed Dual-XT30 power — 0 ERC/DRC violations, 83.2% JLCPCB Basic SMD (109/131 parts), 93.33 mV cold drop at 8 A.',
+      zh: '集成 4 路 TLV9051 运放前端与防呆双 XT30 供电的 STM32F103 双层主板：0 ERC/DRC 违规、83.2% 嘉立创基础库免换料费（109/131 颗）、8 A 压降 93.33 mV，已投产发货。',
+    },
+  },
+  {
+    id: 'stm32-bench',
+    src: './assets/hw-stm32-bench.jpg',
+    width: 1400,
+    height: 504,
+    stage: 'stage-paper',
+    wide: false,
+    kicker: { en: 'EMBEDDED BENCH · CAN 500 KBPS & PID', zh: '电控台架 · CAN 500 kbps 与闭环 PID' },
+    zoom: { en: 'Inspect ↗', zh: '放大查看 ↗' },
+    title: {
+      en: 'STM32F103 Dual-Board CAN Rig & 119.1–119.9 rpm Closed-Loop Bench',
+      zh: 'STM32F103 双板 CAN / 串口联调与四倍频 PID 实测台架',
+    },
+    caption: {
+      en: 'Live bench verification: 1 kHz PWM drive, dual-board 115,200 bps 5-byte framed telemetry with servo centering, and 4× quadrature encoder (2,496 counts/rev) holding 119.1–119.9 rpm against a 119 rpm setpoint.',
+      zh: '实板台架验证：CAN 500 kbps 电机联调、双板 115,200 bps 5 字节帧通信与舵机回中，四倍频编码器（2,496 计数/圈）实测闭环稳态 119.1–119.9 rpm。',
+    },
+  },
+  {
+    id: 'bngu-grand-slam',
+    src: './assets/hw-pcb-vision-cad.jpg',
+    width: 1600,
+    height: 376,
+    stage: 'stage-paper',
+    wide: true,
+    kicker: { en: 'BNGU ROBOMASTER · ALL-5-TRACK HARDWARE, CAD & CV PROOF', zh: 'BNGU 机甲大师 · 硬件、机械与视觉实证总览' },
+    zoom: { en: 'Inspect ↗', zh: '放大查看 ↗' },
+    title: {
+      en: 'Soldered 96×70 mm PCB (69 LEDs) · 61-Part Gripper · 0.81 px Calib & 1.3 ms/frame AprilTag',
+      zh: '96×70 mm 焊接点亮双面板（69 颗 LED）· 61 零件自锁机械爪 · 0.81 px 标定与 1.3 ms/帧位姿解算',
+    },
+    caption: {
+      en: 'End-to-end physical validation across PCB layout & soldering (0/92 DRC errors), SolidWorks M3508 + Tr8×1.5 self-locking gripper (61 parts, 0 interference), 21-frame checkerboard calibration (0.81 px RMS), and 1,137-frame zero-drop AprilTag & lightbar tracking.',
+      zh: '贯通双层板布线焊接点亮（0/92 DRC 违规）、SolidWorks 61 件零干涉自锁丝杠机械爪、21 帧棋盘格 0.81 px 重投影标定，以及 1,137 帧零丢帧 1.3 ms/帧视觉检测。',
+    },
   },
 ];
 

@@ -44,6 +44,7 @@
 
       <nav class="nav-links" aria-label="Primary">
         <a href="#systems" data-i18n="nav_systems">Systems</a>
+        <a href="#hardware-proof" data-i18n="nav_proof">Hardware Proof</a>
         <a href="#stack" data-i18n="nav_stack">Spec Sheet</a>
         <a href="#channels" data-i18n="nav_channels">Channels</a>
         <a href="#milestones" data-i18n="nav_milestones">Milestones</a>
@@ -168,8 +169,25 @@
       </div>
     </section>
 
+    <!-- Hardware & Bench Proof Gallery -->
+    <section class="section section-well" id="hardware-proof">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="proof_kicker">02 · HARDWARE &amp; BENCH PROOF</p>
+            <h2 class="section-title" data-i18n="proof_title">Physical PCBs, CAD &amp; Closed-Loop Benches</h2>
+          </div>
+          <p class="section-desc" data-i18n="proof_desc">
+            Manufactured boards, soldered test rigs, mechanical assemblies, and real calibration data — click any plate to inspect full resolution.
+          </p>
+        </div>
+
+        <div class="proof-gallery" id="proof-gallery"></div>
+      </div>
+    </section>
+
     <!-- Technical Spec Sheet -->
-    <section class="section section-well" id="stack">
+    <section class="section" id="stack">
       <div class="container">
         <div class="section-head">
           <div>
@@ -186,7 +204,7 @@
     </section>
 
     <!-- Self-Media & Creator Matrix -->
-    <section class="section" id="channels">
+    <section class="section section-well" id="channels">
       <div class="container">
         <div class="section-head">
           <div>
@@ -211,7 +229,7 @@
     </section>
 
     <!-- Honors & Milestones -->
-    <section class="section section-well" id="milestones">
+    <section class="section" id="milestones">
       <div class="container">
         <div class="section-head">
           <div>
@@ -252,6 +270,26 @@
       <span class="mono-label">ZERO-BUILD STATIC · LIGHT / DARK · EN / 中文</span>
     </div>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <div>
+          <div class="mono-label" id="lightbox-kicker"></div>
+          <h3 class="lightbox-title" id="lightbox-title"></h3>
+        </div>
+        <button type="button" class="icon-btn lightbox-close" id="lightbox-close" aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-media" id="lightbox-media">
+        <img id="lightbox-img" alt="" />
+      </div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
 
   <script type="module" src="./app.js"></script>
 </body>

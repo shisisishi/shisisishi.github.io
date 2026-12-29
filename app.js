@@ -3,6 +3,7 @@ import {
   PROOF_METRICS,
   CATEGORIES,
   SYSTEMS,
+  HARDWARE_PLATES,
   SPEC_LAYERS,
   CHANNELS,
   FEATURED_WORKS,
@@ -151,6 +152,64 @@ function renderSystems() {
     .join('');
 }
 
+function openLightbox(plate) {
+  const dlg = document.getElementById('lightbox');
+  const media = document.getElementById('lightbox-media');
+  const img = document.getElementById('lightbox-img');
+  document.getElementById('lightbox-kicker').textContent = t(plate.kicker);
+  document.getElementById('lightbox-title').textContent = t(plate.title);
+  document.getElementById('lightbox-caption').textContent = t(plate.caption);
+  media.classList.toggle('is-dark', plate.stage === 'stage-dark');
+  img.src = plate.src;
+  img.alt = t(plate.title);
+  if (typeof dlg.showModal === 'function') {
+    dlg.showModal();
+  } else {
+    dlg.setAttribute('open', '');
+  }
+}
+
+function renderHardwareProof() {
+  const root = document.getElementById('proof-gallery');
+  if (!root) return;
+  root.innerHTML = HARDWARE_PLATES.map(
+    (plate) => `
+      <button
+        type="button"
+        class="proof-plate${plate.wide ? ' is-wide' : ''}"
+        data-plate-id="${plate.id}"
+        aria-label="${t(plate.title)}"
+      >
+        <div class="plate-stage ${plate.stage}">
+          <img
+            src="${plate.src}"
+            width="${plate.width}"
+            height="${plate.height}"
+            alt="${t(plate.title)}"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="plate-body">
+          <div class="plate-top">
+            <span class="mono-label">${t(plate.kicker)}</span>
+            <span class="plate-zoom-hint" aria-hidden="true">${t(plate.zoom)}</span>
+          </div>
+          <h3 class="plate-title">${t(plate.title)}</h3>
+          <p class="plate-caption">${t(plate.caption)}</p>
+        </div>
+      </button>
+    `
+  ).join('');
+
+  root.querySelectorAll('.proof-plate').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const plate = HARDWARE_PLATES.find((p) => p.id === btn.dataset.plateId);
+      if (plate) openLightbox(plate);
+    });
+  });
+}
+
 function renderSpecs() {
   const root = document.getElementById('spec-grid');
   root.innerHTML = SPEC_LAYERS.map(
@@ -239,10 +298,19 @@ function renderAll() {
   renderProofBar();
   renderFilterBar();
   renderSystems();
+  renderHardwareProof();
   renderSpecs();
   renderChannels();
   renderWorks();
   renderMilestones();
+}
+
+const lightbox = document.getElementById('lightbox');
+if (lightbox) {
+  document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
 }
 
 document.getElementById('theme-toggle').addEventListener('click', () => {

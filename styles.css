@@ -755,6 +755,196 @@ button {
   background: var(--accent-soft);
 }
 
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Hardware & Bench Proof Gallery */
+.proof-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.proof-plate {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 200ms var(--ease-spring), border-color 200ms var(--ease-spring), box-shadow 200ms var(--ease-spring);
+}
+
+.proof-plate:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+  box-shadow: var(--shadow-md);
+}
+
+.proof-plate:active {
+  transform: scale(0.992);
+}
+
+.proof-plate.is-wide {
+  grid-column: 1 / -1;
+}
+
+.plate-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.plate-stage.stage-dark {
+  background: #0B1210;
+  padding: 14px;
+}
+
+.plate-stage.stage-paper {
+  background: #FFFFFF;
+  padding: 14px;
+}
+
+.proof-plate:not(.is-wide) .plate-stage {
+  flex: 1;
+}
+
+.plate-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.plate-stage.stage-dark img {
+  max-width: 310px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.plate-zoom-hint {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.plate-body {
+  padding: 16px 18px 18px;
+}
+
+.plate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.plate-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+.plate-caption {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.62;
+}
+
+/* Native Dialog Lightbox */
+.lightbox {
+  width: min(1080px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 11, 15, 0.74);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 26px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lightbox-title {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lightbox-close {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.lightbox-media {
+  padding: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #FFFFFF;
+}
+
+.lightbox-media.is-dark {
+  background: #0B1210;
+}
+
+.lightbox-media img {
+  display: block;
+  max-width: 100%;
+  max-height: 68vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+}
+
+.lightbox-caption {
+  margin: 0;
+  padding: 14px 20px 18px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  border-top: 1px solid var(--border);
+  line-height: 1.65;
+}
+
 /* Spec Sheet Grid */
 .spec-grid {
   display: grid;
@@ -1097,7 +1287,8 @@ button {
 
 /* Responsive */
 @media (max-width: 980px) {
-  .hero-inner {
+  .hero-inner,
+  .proof-gallery {
     grid-template-columns: 1fr;
   }
   .proof-bar,
