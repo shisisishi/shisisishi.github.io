@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xingling Wang (王兴领) — Hardware × Edge AI × Multi-Agent Systems</title>
+  <meta name="description" content="Personal engineering portfolio of Xingling Wang (@shisisishi) — BJTU Automation Honors, Rebuild-Z × GEIA 1st Prize, BNGU RoboMaster All-5-Track Grand Slam. Embedded STM32 PCBs, Edge-AI smart glasses, local-first MCP/multi-agent infrastructure, and creative engineering." />
+  <meta name="theme-color" content="#F7F6F2" />
+  <meta property="og:title" content="Xingling Wang (王兴领) — Hardware × Edge AI × Multi-Agent Systems" />
+  <meta property="og:description" content="From 2-layer STM32 PCBs and on-device smart glasses to local-first MCP tooling and 4K60 procedural media systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shisisishi.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2311161C'/%3E%3Cpath d='M16 20h14v6H22v12h8v6H16V20zm18 0h14v24H34v-6h8V26h-8v-6z' fill='%2360A5FA'/%3E%3Ccircle cx='48' cy='16' r='4' fill='%2310B981'/%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('shizi_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Xingling Wang home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" stroke="currentColor" stroke-width="1.8" />
+            <path d="M7.5 8.5h4.5v2h-2.5v3h2.5v2H7.5v-7zm5.5 0h3.5v7H13v-2h1.5v-3H13v-2z" fill="currentColor" />
+            <circle cx="17.5" cy="6.5" r="1.5" fill="var(--signal)" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>shisisishi</strong>
+          <span class="brand-sub">xingling.wang</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#systems" data-i18n="nav_systems">Systems</a>
+        <a href="#stack" data-i18n="nav_stack">Spec Sheet</a>
+        <a href="#channels" data-i18n="nav_channels">Channels</a>
+        <a href="#milestones" data-i18n="nav_milestones">Milestones</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_status">Beijing · BJTU Automation Honors · Open to Hard-Tech &amp; AI Collabs</span>
+          </div>
+
+          <p class="eyebrow" data-i18n="hero_eyebrow">HARDWARE × EDGE AI × MULTI-AGENT SYSTEMS</p>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero_name">Xingling Wang</span>
+            <span class="hero-cn" data-i18n="hero_name_sub">王兴领</span>
+            <span class="hero-handle">@shisisishi</span>
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero_lead">
+            Full-stack hardware and AI systems builder taking products from 2-layer STM32 PCBs, CAD, and on-device smart glasses to local-first MCP infrastructure and multi-platform creative engines.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/shisisishi" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="cta_github">GitHub Profile</span>
+              <span class="btn-meta">@shisisishi</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/shisisishi/wechat-agent-bridge" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="cta_flagship">wechat-agent-bridge</span>
+              <span class="btn-meta">67★</span>
+            </a>
+            <a class="btn btn-ghost" href="#channels" data-i18n="cta_channels">Creator Channels</a>
+          </div>
+        </div>
+
+        <aside class="hero-schematic" aria-label="System Architecture Overview">
+          <div class="schematic-card">
+            <div class="schematic-head">
+              <span class="mono-label" data-i18n="schematic_label">SYSTEM STACK // END-TO-END</span>
+              <span class="mono-tag">REV 2026.12</span>
+            </div>
+            <ol class="schematic-layers">
+              <li>
+                <span class="layer-idx">01</span>
+                <div>
+                  <strong data-i18n="layer1_t">Physical &amp; Embedded</strong>
+                  <span data-i18n="layer1_d">STM32F1/F4/G4 · 2-Layer PCB/SMT · CAN · 6-DoF Actuation</span>
+                </div>
+              </li>
+              <li>
+                <span class="layer-idx">02</span>
+                <div>
+                  <strong data-i18n="layer2_t">Edge Perception &amp; XR</strong>
+                  <span data-i18n="layer2_d">ONNX INT8 · OpenCV · RayNeo X3 / VITURE · BCI DSP</span>
+                </div>
+              </li>
+              <li>
+                <span class="layer-idx">03</span>
+                <div>
+                  <strong data-i18n="layer3_t">Local-First Agents &amp; MCP</strong>
+                  <span data-i18n="layer3_d">14-Tool IM Bridge · Parallel SQLite · Self-Evolver Hooks</span>
+                </div>
+              </li>
+              <li>
+                <span class="layer-idx">04</span>
+                <div>
+                  <strong data-i18n="layer4_t">Creative &amp; Distribution</strong>
+                  <span data-i18n="layer4_d">Blender 4K60 · Canvas/Three.js Games · Multi-Platform Ops</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Proof Bar -->
+      <div class="container">
+        <div class="proof-bar" id="proof-bar" aria-label="Verified Engineering Metrics"></div>
+      </div>
+    </section>
+
+    <!-- Shipped Systems Section -->
+    <section class="section" id="systems">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="systems_kicker">01 · SHIPPED SYSTEMS &amp; ENGINEERING SPOTLIGHTS</p>
+            <h2 class="section-title" data-i18n="systems_title">Built, Measured &amp; Shipped</h2>
+          </div>
+          <p class="section-desc" data-i18n="systems_desc">
+            Every entry pairs concrete measured telemetry with direct links to public repositories, live demos, or published releases.
+          </p>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by domain"></div>
+
+        <div class="systems-grid" id="systems-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Technical Spec Sheet -->
+    <section class="section section-well" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="stack_kicker">02 · FULL-STACK TECHNICAL SPEC SHEET</p>
+            <h2 class="section-title" data-i18n="stack_title">Hardware-to-Agent Capability Matrix</h2>
+          </div>
+          <p class="section-desc" data-i18n="stack_desc">
+            End-to-end ownership across electronics, edge inference, local-first agent orchestration, and interactive visual delivery.
+          </p>
+        </div>
+
+        <div class="spec-grid" id="spec-grid"></div>
+      </div>
+    </section>
+
+    <!-- Self-Media & Creator Matrix -->
+    <section class="section" id="channels">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="channels_kicker">03 · SELF-MEDIA &amp; TECHNICAL DISTRIBUTION</p>
+            <h2 class="section-title" data-i18n="channels_title">Creator Matrix — 十四四十柿子 &amp; shisisishi</h2>
+          </div>
+          <p class="section-desc" data-i18n="channels_desc">
+            Building in public across open-source registries and video platforms — turning engineering systems into visual demos that travel.
+          </p>
+        </div>
+
+        <div class="channels-grid" id="channels-grid"></div>
+
+        <div class="works-block">
+          <div class="works-head">
+            <h3 data-i18n="works_title">Featured Public Releases &amp; Video Demos</h3>
+            <span class="mono-label" data-i18n="works_sub">VERIFIED LIVE URLS</span>
+          </div>
+          <div class="works-list" id="works-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honors & Milestones -->
+    <section class="section section-well" id="milestones">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="milestones_kicker">04 · HONORS, COMPETITIONS &amp; TIMELINE</p>
+            <h2 class="section-title" data-i18n="milestones_title">Execution Velocity (2026–2027)</h2>
+          </div>
+          <p class="section-desc" data-i18n="milestones_desc">
+            From freshman first semester at Beijing Jiaotong University to hackathon first prizes, open-source traction, and active 2027 robotics builds.
+          </p>
+        </div>
+
+        <ol class="timeline" id="timeline"></ol>
+
+        <div class="ethos-strip" id="ethos-strip"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Xingling Wang · 王兴领 (@shisisishi)</strong>
+        <p data-i18n="footer_note">
+          Beijing Jiaotong University · School of Automation &amp; Intelligence · Open to Embodied AI, AI Wearables, and Local-First Agent collaborations.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/shisisishi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://space.bilibili.com/3747589977542186" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        <a href="https://www.youtube.com/@xinglingwang-o8r" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://x.com/shisisisshizi" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://gitee.com/shisisishi" target="_blank" rel="noopener noreferrer">Gitee</a>
+        <a href="https://shisisishi.github.io/project-showcase/" target="_blank" rel="noopener noreferrer" data-i18n="footer_archive">Archive</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>MIT License · © 2026 shisisishi</span>
+      <span class="mono-label">ZERO-BUILD STATIC · LIGHT / DARK · EN / 中文</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
